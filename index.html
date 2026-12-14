@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sach Daam — the true price | सच दाम</title><meta name="description" content="India-first shopping tools at one place: true payable price, fake-discount detector, no-cost EMI true cost, unit-price comparer. Offline, no uploads, EN/HI/MR.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"></head>
+<body><header><h1 data-i18n="title">Sach Daam — the true price</h1><p data-i18n="tagline"></p>
+<nav aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिन्दी</button><button data-lang="mr">मराठी</button></nav></header>
+<main>
+<section aria-labelledby="h-true"><h2 id="h-true" data-i18n="truePrice"></h2>
+<label>MRP ₹<input id="mrp" type="number" value="8999"></label><label>Sale price ₹<input id="sale" type="number" value="2499"></label>
+<label>Usual price you saw (90 days) ₹<input id="usual" type="number" value="2299"></label>
+<label>Delivery ₹<input id="delivery" type="number" value="99"></label>
+<label>Bank offer %<input id="bankPct" type="number" value="10"></label><label>Bank offer cap ₹<input id="bankCap" type="number" value="500"></label>
+<label>Coupon ₹<input id="coupon" type="number" value="0"></label><label>GST % inside price<input id="gst" type="number" value="18"></label>
+<button id="checkPrice" data-i18n="calculate"></button>
+<div id="stamp" class="stamp" aria-hidden="true"></div><output id="priceOut" aria-live="polite"></output>
+<button id="copyCard" data-i18n="copy"></button></section>
+<section aria-labelledby="h-emi"><h2 id="h-emi" data-i18n="emi"></h2>
+<label>Price ₹<input id="emiPrice" type="number" value="60000"></label><label>Months<input id="emiMonths" type="number" value="6"></label>
+<label>Bank EMI rate %/yr<input id="emiRate" type="number" value="15"></label><label>Processing fee ₹<input id="emiFee" type="number" value="199"></label>
+<label>Full-pay discount you would lose ₹<input id="emiLost" type="number" value="3000"></label>
+<button id="checkEmi" data-i18n="calculate"></button><output id="emiOut" aria-live="polite"></output></section>
+<section aria-labelledby="h-unit"><h2 id="h-unit" data-i18n="unit"></h2>
+<label>Pack A ₹<input id="uaPrice" type="number" value="90"></label><label>A qty (g/ml/pc)<input id="uaQty" type="number" value="400"></label>
+<label>Pack B ₹<input id="ubPrice" type="number" value="200"></label><label>B qty<input id="ubQty" type="number" value="800"></label>
+<button id="checkUnit" data-i18n="calculate"></button><output id="unitOut" aria-live="polite"></output></section>
+</main><footer><p data-i18n="offline"></p><p>MIT · No scraping · No affiliate links · No fake coupons · You enter the numbers, the math is shown step by step.</p></footer>
+<script type="module" src="app.js"></script></body></html>

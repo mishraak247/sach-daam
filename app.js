@@ -1,0 +1,23 @@
+import {truePrice,fakeDiscount,noCostEmi,unitPriceCompare,inr} from './core.mjs';
+import {STRINGS} from './i18n.mjs';
+let lang='en',lastCard='';
+const $=id=>document.getElementById(id),v=id=>Number($(id).value||0);
+function setLang(l){lang=l;document.documentElement.lang=l==='en'?'en':l;
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=STRINGS[l][e.dataset.i18n]||e.textContent)}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$('checkPrice').onclick=()=>{try{const t=truePrice({mrp:v('mrp'),salePrice:v('sale'),delivery:v('delivery'),bankOfferPct:v('bankPct'),bankOfferCap:v('bankCap'),coupon:v('coupon'),gstRate:v('gst')});
+ const f=fakeDiscount({mrp:v('mrp'),salePrice:v('sale'),usualPrice:v('usual')});
+ const stamp=f.verdict==='REAL_DEAL'?STRINGS[lang].stampReal:STRINGS[lang].stampTheatre;
+ $('stamp').textContent=stamp;$('stamp').classList.add('show');
+ lastCard=`Sach Daam verdict: ${stamp} — claimed ${f.claimedDiscountPct}% off, real ${f.realDiscountPct}% vs usual price. True payable ${inr(t.payable)}.`;
+ $('priceOut').textContent=`Claimed: ${f.claimedDiscountPct}% off MRP\nReal vs usual price: ${f.realDiscountPct}% (gap ${f.inflationGapPct} pts)\nBank discount: −${inr(t.bankDiscount)} · Coupon: −${inr(t.couponApplied)}\nGST inside sale price: ${inr(t.gstInsidePrice)} (ex-GST ${inr(t.priceExGst)})\nTRUE PAYABLE: ${inr(t.payable)}`;
+ }catch(e){$('priceOut').textContent=e.message}};
+$('copyCard').onclick=async()=>{if(lastCard)await navigator.clipboard.writeText(lastCard)};
+$('checkEmi').onclick=()=>{try{const r=noCostEmi({price:v('emiPrice'),months:v('emiMonths'),annualRatePct:v('emiRate'),processingFee:v('emiFee'),lostFullPayDiscount:v('emiLost')});
+ $('emiOut').textContent=`EMI: ${inr(r.emi)}/mo · Loan bank books: ${inr(r.loanPrincipal)}\nInterest seller cancels: ${inr(r.interestCancelledBySeller)}\nGST on that interest (you pay): ${inr(r.gstOnInterest)}\nProcessing fee + GST: ${inr(r.processingFeeWithGst)}\nEXTRA vs paying in full: ${inr(r.extraOverFullPay)} — ${r.verdict==='EMI_TRAP'?STRINGS[lang].stampTrap:r.verdict}`;
+ }catch(e){$('emiOut').textContent=e.message}};
+$('checkUnit').onclick=()=>{try{const r=unitPriceCompare({price:v('uaPrice'),qty:v('uaQty')},{price:v('ubPrice'),qty:v('ubQty')});
+ $('unitOut').textContent=`A: ${inr(r.per100A)} per 100 · B: ${inr(r.per100B)} per 100\nCheaper: ${r.cheaper} (saves ${r.savingPct}%)`;
+ }catch(e){$('unitOut').textContent=e.message}};
+setLang('en');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
